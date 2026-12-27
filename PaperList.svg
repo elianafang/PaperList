@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">PaperList</title>
+  <defs>
+    <linearGradient id="cover" gradientUnits="userSpaceOnUse" x1="6" y1="184" x2="250" y2="184">
+      <stop stop-color="#d32661"/>
+      <stop offset=".4" stop-color="#aa1556"/>
+      <stop offset=".5" stop-color="#86104b"/>
+      <stop offset=".64" stop-color="#ae104f"/>
+      <stop offset="1" stop-color="#df2e6f"/>
+    </linearGradient>
+    <linearGradient id="edges" gradientUnits="userSpaceOnUse" x1="12" y1="170" x2="244" y2="170">
+      <stop stop-color="#ff91ab"/>
+      <stop offset=".43" stop-color="#f84484"/>
+      <stop offset=".5" stop-color="#cc155d"/>
+      <stop offset=".59" stop-color="#ff4a87"/>
+      <stop offset="1" stop-color="#ff94ad"/>
+    </linearGradient>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="46" y1="38" x2="112" y2="197">
+      <stop stop-color="#ffd3c5"/>
+      <stop offset=".55" stop-color="#ffb2c1"/>
+      <stop offset="1" stop-color="#fd6496"/>
+    </linearGradient>
+    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="212" y1="44" x2="146" y2="192">
+      <stop stop-color="#ff98b6"/>
+      <stop offset=".54" stop-color="#fe4a88"/>
+      <stop offset="1" stop-color="#c10b58"/>
+    </linearGradient>
+    <linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="126" y1="121" x2="201" y2="98">
+      <stop stop-color="#b41751"/>
+      <stop offset=".52" stop-color="#ff6390"/>
+      <stop offset="1" stop-color="#ffddc3"/>
+    </linearGradient>
+  </defs>
+  <g id="binding">
+    <path fill="url(#cover)" d="M6 87Q6 75 18 75L128 117 238 75Q250 75 250 87V188Q250 198 239 199C198 201 168 211 139 227Q128 233 117 227C88 211 58 201 17 199Q6 198 6 188Z"/>
+    <path fill="url(#edges)" d="M12 74Q12 64 24 64L128 107 232 64Q244 64 244 74V173Q244 182 234 182Q179 183 128 215Q77 183 22 182Q12 182 12 173Z"/>
+  </g>
+  <g id="spread">
+    <path fill="url(#paper)" d="M22 56Q22 45 33 45C71 45 104 58 128 80V201C105 180 69 166 32 166Q22 166 22 156Z"/>
+    <path fill="url(#back)" d="M234 56Q234 45 223 45C185 45 152 58 128 80V201C151 180 187 166 224 166Q234 166 234 156Z"/>
+  </g>
+  <path id="list" fill="none" stroke="#9b0d43" stroke-width="11" stroke-linecap="round" d="M48 82q28 3 52 17M48 105q28 3 52 17M48 128q16 2 30 7"/>
+  <g id="turn">
+    <path fill="#960339" fill-opacity=".18" d="M128 201C151 166 173 158 195 150Q203 147 203 137V46.2Q176 49.4 157 60Z"/>
+    <path fill="url(#leaf)" d="M128 80C140 54 157 33 182 20Q192 15 192 26V124Q192 132 184 136C158 150 140 176 128 201Z"/>
+  </g>
+</svg>
