@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.sqlite3*
+.DS_Store
+PaperList-*.json
+*.sqlite
+*.db
+.env
+.env.*
+*.zip
+previews/last-error.png
