@@ -1,0 +1,87 @@
+<p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
+
+<p align="center"><img src="static/logo.svg" width="96" alt="PaperList"></p>
+<h1 align="center">PaperList</h1>
+<p align="center">
+  <strong>Your publications, on your own computer.</strong><br>
+  Select your papers from DBLP, add missing work by DOI, and browse your collection offline.
+</p>
+<p align="center">
+  <img src="docs/sources-en.svg" height="20" alt="Author search · DBLP　DOI · Crossref / DataCite"><br>
+  <img src="docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
+</p>
+<p align="center">
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="docs/actions/download-en.svg" height="40" alt="Download for macOS"></a>
+  <a href="https://elianafang.github.io/PaperList/?lang=en"><img src="docs/actions/promo-en.svg" height="40" alt="Watch the promo video in Chinese"></a>
+  <a href="https://github.com/elianafang/PaperList/issues/new"><img src="docs/actions/feedback-en.svg" height="40" alt="Feedback"></a>
+</p>
+
+<p align="center"><img src="docs/paperlist.gif" width="1024" alt="Search by author, select papers, filter by year and add a paper by DOI"></p>
+<p align="center"><em>The demo uses public records. Your library starts empty.</em></p>
+
+## 📦 Get started on macOS
+
+1. Make sure you have **Python 3.9 or later**. The app runs on the Python standard library.
+2. Select **Download** above or get the ZIP from [Releases](https://github.com/elianafang/PaperList/releases/latest). Extract it and double-click **打开 PaperList.command** in Finder.
+3. PaperList opens in your browser. Keep Terminal open while you work. Press `Control + C` in Terminal to stop the app. Use the launcher again to reopen your library.
+
+The app interface and promo video are in Chinese.
+
+## 📚 Build your library
+
+| Task | How it works |
+| --- | --- |
+| Import papers in bulk | Open “添加论文” and enter your published name. Try your full name in English. Add an affiliation to help distinguish authors with the same name. Check aliases and the DBLP ID, then select your papers. |
+| Import a subset | Filter by year, type, title or author. “全选筛选结果” selects all matches, including those outside the current view. Your selections survive filter changes. |
+| Add a missing paper | Switch to “DOI 查询”, paste a DOI such as `10.1038/nature14539` or a full DOI URL, and review the record before adding it. |
+| Organize your papers | Browse by year or venue. Star a favorite, or click its title to edit details, write a private note or remove the entry. |
+
+<details>
+<summary>View screenshots of the home page, paper selection and filters</summary>
+
+![Empty library](previews/home.png)
+![Selecting papers from DBLP](previews/choose.png)
+![Filtering publications by year and venue](previews/library.png)
+
+</details>
+
+## ❓ FAQ
+
+<details>
+<summary><strong>Who can see my profile? What goes online?</strong></summary>
+
+The app listens only on `127.0.0.1` on your computer. There are no accounts or cloud sync. Each launch creates a new session. Keep the startup link private.
+
+- Author search sends the name to [DBLP](https://dblp.org/faq/How%2Bto%2Buse%2Bthe%2Bdblp%2Bsearch%2BAPI.html). When you select an author, PaperList retrieves publications by DBLP ID. Affiliation matching happens locally.
+- DOI lookup sends the DOI to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) and tries [DataCite](https://support.datacite.org/docs/api-get-doi) if no record is found. Opening an external paper link takes you to that site.
+- You can browse saved papers offline. GitHub issues are public. Remove personal details and keep library files, backups and private notes out of reports.
+
+</details>
+
+<details>
+<summary><strong>How do I handle namesakes and duplicates?</strong></summary>
+
+DBLP affiliations can be missing or outdated. Load more matches and check aliases, DBLP IDs and paper titles. Use a DOI to add papers missing from DBLP.
+
+PaperList checks DOIs and DBLP record IDs first. When identifiers are incomplete, it compares titles, years and authors. A preprint and its published version may appear separately. Yearly counts reflect records in your library and exclude citation metrics.
+
+</details>
+
+<details>
+<summary><strong>Where is my data? How do I move it to another computer?</strong></summary>
+
+On macOS, PaperList stores your library at `~/Library/Application Support/PaperList/papers.sqlite3`. Export JSON from the top right of the home page and import it on the new computer. Merging keeps existing entries for duplicates and preserves completed profile fields.
+
+The database and JSON exports have no additional encryption. Users or programs with read access can see their contents. Store backups securely.
+
+</details>
+
+<details>
+<summary><strong>How do I run and test the source code?</strong></summary>
+
+Run `python3 -B app.py` in the project directory. If the browser fails to open, run `python3 -B app.py --no-open` and open the address printed in Terminal on the same computer.
+
+- Run `python3 -B -m unittest discover -s tests -v` for offline tests. Allow local loopback connections.
+- Run `node tests/ui.cjs` with Playwright and Chrome installed. Set `CHROME_PATH` to choose a browser. The tests query public sample records online, use a temporary library to verify imports, filters, duplicate handling, favorites, notes, backups and restarts, and refresh the screenshots in `previews`.
+
+</details>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="20" viewBox="0 0 294 20" role="img" aria-labelledby="title">
+  <title id="title">作者检索 DBLP · DOI Crossref · DOI DataCite</title>
+  <defs><linearGradient id="light" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
+  <g transform="translate(0 0)">
+    <clipPath id="b0"><rect width="100" height="20" rx="3"/></clipPath>
+    <g clip-path="url(#b0)">
+      <path fill="#514d55" d="M0 0h100v20H0Z"/>
+      <path fill="#076cba" d="M57 0h43v20H57Z"/>
+      <path fill="url(#light)" d="M0 0h100v20H0Z"/>
+    </g>
+    <g font-family="Verdana, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" text-anchor="middle" fill="white">
+      <text x="28.5" y="14">作者检索</text>
+      <text x="78.5" y="14">DBLP</text>
+    </g>
+  </g>
+  <g transform="translate(105 0)">
+    <clipPath id="b1"><rect width="92" height="20" rx="3"/></clipPath>
+    <g clip-path="url(#b1)">
+      <path fill="#514d55" d="M0 0h92v20H0Z"/>
+      <path fill="#ae4e16" d="M32 0h60v20H32Z"/>
+      <path fill="url(#light)" d="M0 0h92v20H0Z"/>
+    </g>
+    <g font-family="Verdana, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" text-anchor="middle" fill="white">
+      <text x="16" y="14">DOI</text>
+      <text x="62" y="14">Crossref</text>
+    </g>
+  </g>
+  <g transform="translate(202 0)">
+    <clipPath id="b2"><rect width="92" height="20" rx="3"/></clipPath>
+    <g clip-path="url(#b2)">
+      <path fill="#514d55" d="M0 0h92v20H0Z"/>
+      <path fill="#007c72" d="M32 0h60v20H32Z"/>
+      <path fill="url(#light)" d="M0 0h92v20H0Z"/>
+    </g>
+    <g font-family="Verdana, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="11" text-anchor="middle" fill="white">
+      <text x="16" y="14">DOI</text>
+      <text x="62" y="14">DataCite</text>
+    </g>
+  </g>
+</svg>
