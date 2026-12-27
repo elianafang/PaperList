@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120e13">
+<meta name="referrer" content="no-referrer">
+<title>PaperList · 观看宣传片</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff8fa;color-scheme:dark;background:radial-gradient(ellipse at 65% 34%,#421b30,transparent 54%),#100d12;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{margin:auto;width:min(100%,1080px);min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:space-evenly;gap:clamp(24px,6vw,90px);padding:32px}
+.wordmark{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:740;letter-spacing:-1px}
+.wordmark svg{height:38px;width:38px}
+h1{font-size:clamp(36px,4.7vw,60px);line-height:1.26;letter-spacing:-.04em;margin:40px 0 18px;max-width:8.5em}
+strong{color:#ff96b8;font-weight:inherit}
+p{color:#d4c2cc;font-size:17px;max-width:22em;margin:0 0 32px}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+nav a{display:inline-flex;gap:8px;padding:11px 19px;border-radius:25px;align-items:center;background:#271b24;border:1px solid #724155;font-weight:600;font-size:15px}
+nav a:first-child{color:#260e1a;background:#ff94b7;border-color:#ff94b7}
+a:hover{filter:brightness(1.15)}a:focus-visible,video:focus-visible{outline:3px solid #ff94b7;outline-offset:4px}
+video{display:block;aspect-ratio:9/16;background:#130e13;width:min(42vw,calc((100svh - 72px) * 9 / 16),480px);border-radius:22px;box-shadow:0 22px 75px #09040b85;outline:1px solid #ffffff22}
+@media(max-width:740px){main{flex-direction:column;gap:20px;justify-content:center;padding:22px 14px}.intro{display:contents}.wordmark{font-size:23px;order:-1}h1,p{display:none}video{width:min(95%,calc((100svh - 190px) * 9 / 16));min-width:min(270px,92%);border-radius:16px}nav{order:1;justify-content:center}nav a{padding:9px 16px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="intro">
+<a class="wordmark" href="https://github.com/elianafang/PaperList"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 19l16 6 18-6v10l-18 7L3 30Z" fill="#d4457c"/><path d="M3 8q8-6 16 0 9-5 18-1l-18 8Z" fill="#ffdddf"/><path d="M3 8l16 6v15L3 23Z" fill="#ffb5cd"/><path d="M19 14l18-7v16l-18 6Z" fill="#ff84b0"/></svg>PaperList</a>
+<h1 id="headline">给自己做个<br><strong>私人学术主页</strong></h1>
+<p id="lead">在 DBLP 勾选论文，用 DOI 补录。<br>论文清单和私人笔记只在本机保存。</p>
+<nav>
+<a href="https://github.com/elianafang/PaperList/releases/latest"><span id="download">下载 PaperList</span> ↓</a>
+<a href="https://github.com/elianafang/PaperList">GitHub ↗</a>
+</nav>
+</div>
+<video controls playsinline preload="metadata" poster="poster.jpg" width="1080" style="height:auto" aria-label="PaperList 中文宣传片" src="PaperList.mp4">
+<a href="PaperList.mp4">PaperList · MP4</a>
+</video>
+</main>
+<script>
+if (new URLSearchParams(location.search).get("lang")==="en") {
+  document.documentElement.lang="en";
+  document.title="PaperList · Promo video";
+  document.getElementById("headline").innerHTML="Your own<br><strong>publication list</strong>";
+  document.getElementById("lead").textContent="Pick your papers from DBLP and add missing titles by DOI. Your list and notes stay on your computer.";
+  document.getElementById("download").textContent="Get PaperList";
+  document.querySelector("video").setAttribute("aria-label","PaperList promo video in Chinese");
+}
+</script>
+</body>
+</html>
