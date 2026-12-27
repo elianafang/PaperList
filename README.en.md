@@ -11,9 +11,9 @@
   <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
 </p>
 <p align="center">
-  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-en.svg" height="40" alt="Download for macOS"></a>
-  <a href="https://elianafang.github.io/PaperList/?lang=en"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-en.svg" height="40" alt="Watch the promo video in Chinese"></a>
-  <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-en.svg" height="40" alt="Feedback"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-en.svg" width="99" alt="Download for macOS"></a>
+  <a href="https://elianafang.github.io/PaperList/?lang=en"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-en.svg" width="75" alt="Watch the promo video in Chinese"></a>
+  <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-en.svg" width="99" alt="Feedback"></a>
 </p>
 
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/paperlist.gif" width="1024" alt="Search by author, select papers, filter by year and add a paper by DOI"></p>
