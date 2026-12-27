@@ -1,6 +1,6 @@
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
 
-<p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/static/logo.svg" width="96" alt="PaperList"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@1528594/static/logo.svg" width="96" alt="PaperList"></p>
 <h1 align="center">PaperList</h1>
 <p align="center">
   <strong>Your publications, on your own computer.</strong><br>
