@@ -1,22 +1,22 @@
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-<p align="center"><img src="static/logo.svg" width="96" alt="PaperList"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/static/logo.svg" width="96" alt="PaperList"></p>
 <h1 align="center">PaperList</h1>
 <p align="center">
   <strong>自己的学术主页，留在自己的电脑上。</strong><br>
   按姓名从 DBLP 批量勾选论文，用 DOI 补录，离线也能随时查阅。
 </p>
 <p align="center">
-  <img src="docs/sources-zh.svg" height="20" alt="作者检索 · DBLP　DOI · Crossref / DataCite"><br>
-  <img src="docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/sources-zh.svg" height="20" alt="作者检索 · DBLP　DOI · Crossref / DataCite"><br>
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
 </p>
 <p align="center">
-  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="docs/actions/download-zh.svg" height="40" alt="立即下载"></a>
-  <a href="https://elianafang.github.io/PaperList/"><img src="docs/actions/promo-zh.svg" height="40" alt="观看宣传片"></a>
-  <a href="https://github.com/elianafang/PaperList/issues/new"><img src="docs/actions/feedback-zh.svg" height="40" alt="反馈建议"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-zh.svg" height="40" alt="立即下载"></a>
+  <a href="https://elianafang.github.io/PaperList/"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-zh.svg" height="40" alt="观看宣传片"></a>
+  <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-zh.svg" height="40" alt="反馈建议"></a>
 </p>
 
-<p align="center"><img src="docs/paperlist.gif" width="1024" alt="检索作者、批量勾选论文、按年份筛选和用 DOI 添加单篇论文"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/paperlist.gif" width="1024" alt="检索作者、批量勾选论文、按年份筛选和用 DOI 添加单篇论文"></p>
 <p align="center"><em>动图使用公开文献演示。首次打开时，你的论文库为空。</em></p>
 
 ## 📦 在 Mac 上开始使用
@@ -37,9 +37,9 @@
 <details>
 <summary>查看主页、批量勾选和筛选截图</summary>
 
-![首次打开的主页](previews/home.png)
-![从 DBLP 批量选择论文](previews/choose.png)
-![按年份和发表渠道筛选](previews/library.png)
+![首次打开的主页](https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/previews/home.png)
+![从 DBLP 批量选择论文](https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/previews/choose.png)
+![按年份和发表渠道筛选](https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/previews/library.png)
 
 </details>
 

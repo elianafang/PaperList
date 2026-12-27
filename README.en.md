@@ -1,22 +1,22 @@
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
 
-<p align="center"><img src="static/logo.svg" width="96" alt="PaperList"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/static/logo.svg" width="96" alt="PaperList"></p>
 <h1 align="center">PaperList</h1>
 <p align="center">
   <strong>Your publications, on your own computer.</strong><br>
   Select your papers from DBLP, add missing work by DOI, and browse your collection offline.
 </p>
 <p align="center">
-  <img src="docs/sources-en.svg" height="20" alt="Author search · DBLP　DOI · Crossref / DataCite"><br>
-  <img src="docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/sources-en.svg" height="20" alt="Author search · DBLP　DOI · Crossref / DataCite"><br>
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
 </p>
 <p align="center">
-  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="docs/actions/download-en.svg" height="40" alt="Download for macOS"></a>
-  <a href="https://elianafang.github.io/PaperList/?lang=en"><img src="docs/actions/promo-en.svg" height="40" alt="Watch the promo video in Chinese"></a>
-  <a href="https://github.com/elianafang/PaperList/issues/new"><img src="docs/actions/feedback-en.svg" height="40" alt="Feedback"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-en.svg" height="40" alt="Download for macOS"></a>
+  <a href="https://elianafang.github.io/PaperList/?lang=en"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-en.svg" height="40" alt="Watch the promo video in Chinese"></a>
+  <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-en.svg" height="40" alt="Feedback"></a>
 </p>
 
-<p align="center"><img src="docs/paperlist.gif" width="1024" alt="Search by author, select papers, filter by year and add a paper by DOI"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/paperlist.gif" width="1024" alt="Search by author, select papers, filter by year and add a paper by DOI"></p>
 <p align="center"><em>The demo uses public records. Your library starts empty.</em></p>
 
 ## 📦 Get started on macOS
@@ -39,9 +39,9 @@ The app interface and promo video are in Chinese.
 <details>
 <summary>View screenshots of the home page, paper selection and filters</summary>
 
-![Empty library](previews/home.png)
-![Selecting papers from DBLP](previews/choose.png)
-![Filtering publications by year and venue](previews/library.png)
+![Empty library](https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/previews/home.png)
+![Selecting papers from DBLP](https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/previews/choose.png)
+![Filtering publications by year and venue](https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/previews/library.png)
 
 </details>
 
