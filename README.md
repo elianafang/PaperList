@@ -8,10 +8,11 @@
 </p>
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/sources-zh.svg" height="20" alt="作者检索 · DBLP　DOI · Crossref / DataCite"><br>
-  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@14ad80a/docs/runtime.svg" height="20" alt="v0.1.1 · macOS ZIP · Python 3.9+">
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@1348f8e/docs/runtime.svg" height="20" alt="v0.1.1 · macOS ZIP · Windows x64">
 </p>
 <p align="center">
-  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-zh.svg" width="88" alt="立即下载"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@1348f8e/docs/actions/get-mac.svg" width="90" alt="下载 macOS"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-Windows-x64.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@1348f8e/docs/actions/get-windows.svg" width="108" alt="下载 Windows x64"></a>
   <a href="https://elianafang.github.io/PaperList/"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-zh.svg" width="101" alt="观看宣传片"></a>
   <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-zh.svg" width="88" alt="反馈建议"></a>
 </p>
@@ -19,10 +20,18 @@
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/paperlist.gif" width="1024" alt="检索作者、批量勾选论文、按年份筛选和用 DOI 添加单篇论文"></p>
 <p align="center"><em>动图使用公开文献演示。首次打开时，你的论文库为空。</em></p>
 
+## 📦 在 Windows 上开始使用
+
+1. 下载 [Windows 10/11 x64 便携版](https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-Windows-x64.zip)，在资源管理器中选择「全部解压」。请保留 `bin` 文件夹和启动程序的相对位置。
+2. 双击 **PaperList.exe**。已内置 Python，无需安装 Office。若提示缺少 WebView2，请安装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+3. 点击版本号可手动检查更新。默认启动时及每 12 小时自动检查，支持关闭自动安装。请将整个文件夹放在可写位置。
+
+Windows 版使用 .NET Framework 4.8。应用尚未使用 Windows 代码签名证书签名，请从本仓库下载并核对发布页上的 SHA-256。`.sig` 由应用自动更新时使用。
+
 ## 📦 在 Mac 上开始使用
 
 1. 使用 **Apple 芯片、macOS 14 或更高版本**。桌面版调用 Apple 命令行工具提供的 `/usr/bin/python3`（3.9+）。若未安装，可在终端运行 `xcode-select --install`。
-2. 点击上方「立即下载」，解压 ZIP，将 **PaperList.app** 拖入「应用程序」后打开。此版本尚未通过 Apple 公证，请核对下载来源。
+2. 点击上方「macOS」，解压 ZIP，将 **PaperList.app** 拖入「应用程序」后打开。此版本尚未通过 Apple 公证，请核对下载来源。
 3. 从 v0.1.0 升级时，请先在旧版终端按 `Control + C` 退出，再打开新版。原有论文库保留，无需重新导入。
 
 点击页顶版本号可检查更新。默认启动时检查，此后每 12 小时检查一次。可分别关闭自动检查和自动安装。自动安装需要应用位于可写的「应用程序」目录。
@@ -78,7 +87,7 @@ PaperList 优先按 DOI 和 DBLP 记录 ID 识别重复项，标识不全时再�
 <details>
 <summary><strong>数据存在哪里？如何换电脑？</strong></summary>
 
-Mac 上的论文库位于 `~/Library/Application Support/PaperList/papers.sqlite3`。在主页右上角导出 JSON，在新电脑上导入即可。合并时保留已有的重复条目和已填写的主页资料。
+Windows 论文库位于 `%LOCALAPPDATA%\PaperList\papers.sqlite3`。Mac 上的论文库位于 `~/Library/Application Support/PaperList/papers.sqlite3`。在主页右上角导出 JSON，在新电脑上导入即可。合并时保留已有的重复条目和已填写的主页资料。
 
 数据库和 JSON 备份没有额外加密。能读取文件的本机用户或程序也能查看内容，请妥善保管备份。
 
@@ -89,6 +98,7 @@ Mac 上的论文库位于 `~/Library/Application Support/PaperList/papers.sqlite
 
 在项目目录执行 `python3 -B app.py`。若浏览器未自动打开，可运行 `python3 -B app.py --no-open`，再用本机浏览器打开终端显示的地址。
 
+- Windows x64 打包需要 .NET 8 或更高版本的 SDK。运行 `python -B windows/package.py build`，使用新建的空目录作为输出位置。运行 `PaperList.exe --verify-exports` 可用临时库测试三种导出。
 - 在 Mac 上用 `macos/package.sh /tmp/PaperList-build` 构建，目标目录应为空。用 `/tmp/PaperList-build/PaperList.app/Contents/MacOS/PaperList --verify-exports` 在临时论文库中测试三个保存窗口。
 - 离线测试运行 `python3 -B -m unittest discover -s tests -v`，需要允许本机回环监听。
 - 界面测试运行 `node tests/ui.cjs`，需要 Playwright 和 Chrome。可用 `CHROME_PATH` 指定浏览器。测试会联网检索公开示例，在独立临时库中验证导入、筛选、去重、收藏、笔记、备份和重启，并更新 `previews` 下的截图。

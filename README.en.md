@@ -8,10 +8,11 @@
 </p>
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/sources-en.svg" height="20" alt="Author search · DBLP　DOI · Crossref / DataCite"><br>
-  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@14ad80a/docs/runtime.svg" height="20" alt="v0.1.1 · macOS ZIP · Python 3.9+">
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@1348f8e/docs/runtime.svg" height="20" alt="v0.1.1 · macOS ZIP · Windows x64">
 </p>
 <p align="center">
-  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-en.svg" width="99" alt="Download for macOS"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@1348f8e/docs/actions/get-mac.svg" width="90" alt="Download for macOS"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-Windows-x64.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@1348f8e/docs/actions/get-windows.svg" width="108" alt="Download for Windows x64"></a>
   <a href="https://elianafang.github.io/PaperList/?lang=en"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-en.svg" width="75" alt="Watch the promo video in Chinese"></a>
   <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-en.svg" width="99" alt="Feedback"></a>
 </p>
@@ -19,10 +20,18 @@
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/paperlist.gif" width="1024" alt="Search by author, select papers, filter by year and add a paper by DOI"></p>
 <p align="center"><em>The demo uses public records. Your library starts empty.</em></p>
 
+## 📦 Get started on Windows
+
+1. Download the [Windows 10/11 x64 portable ZIP](https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-Windows-x64.zip). Choose **Extract All** in File Explorer. Keep the `bin` folder next to the launcher.
+2. Double-click **PaperList.exe**. The ZIP includes Python. You can export a CV without Office. If prompted, install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+3. Click the version to check for updates. PaperList checks at startup and every 12 hours by default. Automatic installation is optional and requires a writable folder.
+
+Windows requires .NET Framework 4.8. The executable has no Authenticode signature. Download it from this repository and compare the SHA-256 on the release page. PaperList uses the `.sig` file for automatic updates.
+
 ## 📦 Get started on macOS
 
 1. The desktop ZIP requires **Apple silicon, macOS 14 or later** and Apple’s `/usr/bin/python3` (3.9+). Install the Command Line Tools with `xcode-select --install` if needed.
-2. Click **Download**, unzip the archive and drag **PaperList.app** to Applications. This build has not been notarized by Apple. Verify the download source before opening it.
+2. Click **macOS**, unzip the archive and drag **PaperList.app** to Applications. This build has not been notarized by Apple. Verify the download source before opening it.
 3. Upgrading from v0.1.0? Stop the old launcher with `Control + C` in Terminal, then open the new app. It uses your existing library.
 
 Click the version in the header to check for updates. By default, PaperList checks at startup and every 12 hours. You can disable automatic checks or installation. Automatic installation requires a writable Applications folder. The interface and promo video are in Chinese.
@@ -80,7 +89,7 @@ PaperList checks DOIs and DBLP record IDs first. When identifiers are incomplete
 
 On macOS, PaperList stores your library at `~/Library/Application Support/PaperList/papers.sqlite3`. Export JSON from the top right of the home page and import it on the new computer. Merging keeps existing entries for duplicates and preserves completed profile fields.
 
-The database and JSON exports have no additional encryption. Users or programs with read access can see their contents. Store backups securely.
+Windows stores the library at `%LOCALAPPDATA%\PaperList\papers.sqlite3`. The database and JSON exports have no additional encryption. Users or programs with read access can see their contents. Store backups securely.
 
 </details>
 
@@ -89,6 +98,7 @@ The database and JSON exports have no additional encryption. Users or programs w
 
 Run `python3 -B app.py` in the project directory. If the browser fails to open, run `python3 -B app.py --no-open` and open the address printed in Terminal on the same computer.
 
+- With .NET SDK 8 or later, run `python -B windows/package.py build` to build the Windows x64 ZIP in an empty output directory. Run `PaperList.exe --verify-exports` on Windows to test all three exports with a temporary library.
 - On a Mac, build with `macos/package.sh /tmp/PaperList-build` using an empty destination. Run `/tmp/PaperList-build/PaperList.app/Contents/MacOS/PaperList --verify-exports` to test all three save panels against a temporary library.
 - Run `python3 -B -m unittest discover -s tests -v` for offline tests. Allow local loopback connections.
 - Run `node tests/ui.cjs` with Playwright and Chrome installed. Set `CHROME_PATH` to choose a browser. The tests query public sample records online, use a temporary library to verify imports, filters, duplicate handling, favorites, notes, backups and restarts, and refresh the screenshots in `previews`.
