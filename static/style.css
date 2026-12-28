@@ -202,3 +202,116 @@ details>label{margin-bottom:12px}
 @media(max-width:375px){.sheets{display:none}.name,.school{max-width:100%}.pair{grid-template-columns:1fr}.entryhead p{font-size:12px}.dialogFoot{padding-inline:9px}}
 
 .toggle{display:flex;align-items:center;gap:7px;font-size:13px}
+
+/* Academic profile, authorship and CV export */
+.cvActions,.creditHelp,.listActions,.creditFlags,.creditFlags label{display:flex;align-items:center;gap:10px}
+.cvActions{margin-top:25px;flex-wrap:wrap}
+.cvActions b{font-size:12px;font-weight:600;border-left:1px solid #6a1e4150;margin-left:4px;padding-left:12px}
+.cvActions .secondary{background:#ffffff0a;border-color:#ffffff32;color:#f9dbe7}
+.cvActions[aria-busy=true] .primary svg{animation:spin 1s linear infinite}
+.cvNote{font-size:13px;margin-top:12px;color:#ccb9c2}
+.results{margin:-10px 0 28px}
+.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.metrics button{background:#1a191d;border:1px solid #302e34;align-items:flex-start;flex-direction:column;gap:4px;padding:15px 18px;border-radius:14px}
+.metrics button span{font-size:13px;color:#c6c0ca;font-weight:450}
+.metrics button b{font-size:28px;font-weight:650;line-height:1.2}
+.metrics button:hover{background:#262329}
+.metrics button[aria-pressed=true]{background:#36222c;border-color:#87445d}
+.metrics button[aria-pressed=true] :is(span,b),.creditHelp button,.listActions .quiet{color:#ffa7c4}
+.creditHelp{justify-content:space-between;margin:13px 1px 0}
+.creditHelp p{font-size:13px}
+.creditHelp button,.listActions button{flex:none}
+.heading{flex-wrap:wrap}
+.listActions{gap:6px}
+.meta{flex-wrap:wrap;row-gap:5px}
+.tag.roleTag{color:#bbdcca;background:#1e322e}
+dialog.resumeDialog{width:min(640px,95vw)}
+.resumeDialog .dialogHeader,.resumeForm .buttons{position:sticky;background:#1c1b20;z-index:1}
+.resumeDialog .dialogHeader{top:0}
+.resumeForm .buttons{padding:14px 24px;bottom:0;border-top:1px solid var(--line)}
+.resumeForm .box{display:grid;gap:14px}
+.resumeForm .box h3{margin-top:6px;border-top:1px solid var(--line);padding-top:20px}
+.resumeForm h3 small{margin-left:6px}
+.resumeForm .inputHelp{font-size:12px;margin:-8px 0 0}
+.resumeForm textarea{height:74px;padding-block:10px}
+#claim{border-block:1px solid var(--line);padding-block:16px;margin-bottom:16px}
+#claim select{width:100%;text-overflow:ellipsis}
+.creditFlags{margin-block:12px 5px;gap:22px;flex-wrap:wrap}
+.creditFlags label{gap:7px;font-weight:450}
+.creditFlags label:has(:disabled){color:var(--dim)}
+@media(max-width:960px){
+  .metrics button{padding:13px}
+  .bar{column-gap:10px}.bar nav{gap:16px;margin-left:10px}
+}
+@media(max-width:800px){
+  .metrics{grid-template-columns:repeat(3,1fr)}
+  .metrics button{flex-direction:row;align-items:center;justify-content:space-between}
+  .metrics button b{font-size:22px}
+  .creditHelp{align-items:start}
+  .sheets{pointer-events:none}
+}
+@media(max-width:720px){
+  .bar{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:4px}
+  .bar nav{order:6;width:100%;height:44px;gap:22px;margin:0}
+}
+@media(max-width:630px){
+  .metrics{gap:7px}.metrics button{align-items:start;flex-direction:column-reverse;padding:10px 12px;gap:2px;border-radius:11px}
+  .creditHelp{flex-wrap:wrap;gap:6px}
+  .creditHelp p,.cvNote{font-size:12px}
+  .cvActions{margin-top:20px;gap:7px}
+  .cvActions button{min-height:37px;padding-inline:10px;font-size:13px}
+  .cvActions b{padding-left:7px;margin:0}
+  .listActions:has([data-action=review]){width:100%;justify-content:space-between}
+  .listActions #order{padding-right:0}
+  .resumeForm .buttons{padding:12px 16px}
+  .resumeForm .pair{grid-template-columns:1fr}
+  .resumeForm .box{gap:12px}
+  .hero:has(.cvActions) .sheets{top:-4px;width:40%;right:-6%}
+  .stats{gap:12px}
+  .stats div+div:before{display:none}
+}
+@media(max-width:390px){
+  .cvActions b{display:none}
+  .cvActions button.primary{max-width:100%;white-space:normal}
+  .cvActions .primary svg{display:none}
+  .bar .primary{font-size:13px;padding:0 9px}
+}
+
+/* Author lookup and local byline suggestions */
+.nameFields{min-width:0}
+.nameExample{display:block;margin-top:8px;line-height:1.6;overflow-wrap:anywhere}
+.nameIdeas:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin-top:10px}
+.nameIdeas span{font-size:13px;color:#dedbe1;overflow-wrap:anywhere}
+.nameIdeas>div{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.nameIdeas button{border-radius:16px;padding:5px 12px;background:var(--glow);color:var(--rose);font-size:13px;overflow-wrap:anywhere}
+.nameIdeas button:hover{background:#593043;color:#ffd8e5}
+.nameIdeas .rawName{background:transparent;padding-inline:6px;color:var(--dim);font-weight:450}
+.nameIdeas[data-prompt="1"] span{color:var(--rose)}
+.nameFields:has(.nameIdeas:not([hidden])) .nameExample{display:none}
+.imports .entry{grid-template-rows:auto 1fr auto}
+.dialogFoot label:has(#useProfile){overflow-wrap:anywhere}
+@media(max-width:520px){
+  .nameFields .pair{grid-template-columns:minmax(0,1fr)}
+  .nameIdeas button{min-height:34px}
+}
+
+#updates{font-size:13px;white-space:nowrap;gap:8px;color:var(--dim);min-height:34px}
+#updates strong{color:var(--rose);font-weight:550}
+#updates:hover strong{color:#ffd1e0}
+#updates.newVersion strong{background:var(--glow);padding:4px 8px;border-radius:9px}
+.currentVersion,.prefs label,.pidBinding{display:flex;align-items:center;gap:12px}
+.currentVersion p{margin:0;color:var(--rose)}
+.updateBox .prefs,.releaseNotes{display:grid;gap:12px;margin:20px 0;padding-top:18px;border-top:1px solid var(--line)}
+.updateBox .prefs p,.releaseNotes p{font-size:13px}
+.prefs label,.pidBinding{cursor:pointer;overflow-wrap:anywhere}
+.releaseNotes p{max-height:142px;overflow:auto;white-space:pre-line}
+.updateBox .buttons{justify-content:flex-end}
+@media(max-width:1050px){.bar .private{display:none}}
+@media(max-width:840px){#updates{flex-direction:column;gap:0;font-size:12px;line-height:1.4}nav{gap:14px;margin-left:0}}
+@media(max-width:714px) and (min-width:631px){.bar{gap:6px}.bar .brand{font-size:20px}.bar .brand img{width:30px;height:30px}nav button{font-size:13px}.bar .primary{padding:0 8px}}
+@media(max-width:396px){.bar .brand{font-size:18px}.bar .brand img{width:27px;height:27px}.bar .primary{padding:0 8px}.bar{column-gap:5px}.bar .primary svg{display:none}.bar .icon{width:28px}#updates{font-size:11px}}
+
+
+#matchReport{border:1px solid #543443;background:#302129;padding:12px 14px;color:#ddc5d1;font-size:13px;overflow-wrap:anywhere;border-radius:12px}
+#matchReport b{color:var(--rose)}
+#matchReport div{margin-top:4px}

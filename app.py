@@ -4,18 +4,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import ParseError
-from sources import Problem, TYPES, doi_key, norm, clean, authors, dblp_papers, doi_paper
+from achievements import credits, cv_blocks, profile, validate_claim
+import cv_export
+from updates import Updates
+from sources import Problem, TYPES, doi_key, norm, clean, valid_pid, authors, dblp_papers, doi_paper
 
 ROOT = Path(__file__).resolve().parent
 STATIC = {'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),
           '/style.css':('style.css','text/css'),'/logo.svg':('logo.svg','image/svg+xml'),
-          '/sheets.svg':('sheets.svg','image/svg+xml')}
-
-
-def profile(data):
-    if not isinstance(data,dict):
-        raise Problem('个人信息格式不正确。')
-    return {k:clean(data.get(k),120) for k in ('name','unit')}
+          '/mandarin.js':('mandarin.js','text/javascript'),'/names.js':('names.js','text/javascript'),
+          '/updates.js':('updates.js','text/javascript'),'/academic.js':('academic.js','text/javascript'),'/sheets.svg':('sheets.svg','image/svg+xml')}
 
 
 def record(p):
@@ -29,11 +27,18 @@ def record(p):
         raise Problem('请检查标题、年份和 DOI。')
     if key and (not re.fullmatch(r'[a-zA-Z0-9_.~:-]+(?:/[a-zA-Z0-9_.~:-]+)+',key) or '..' in key):
         raise Problem('DBLP 记录编号不正确。')
-    return dict(title=title,year=year,doi=doi,key=key,venue=clean(p.get('venue'),1000),
+    item = dict(title=title,year=year,doi=doi,key=key,venue=clean(p.get('venue'),1000),
                 authors=[clean(x) for x in p.get('authors',[]) if clean(x)],
                 source=p.get('source') if p.get('source') in ('DBLP','Crossref','DataCite') else '本地',
                 kind=p.get('kind') if p.get('kind') in TYPES else 'other',
                 note=str(p.get('note') or '')[:8000],star=bool(p.get('star')))
+    ids=p.get('authorPids')
+    if (isinstance(ids,list) and len(ids)==len(item['authors']) and any(ids)
+            and all(v=='' or valid_pid(v) for v in ids)):
+        item['authorPids']=ids
+    if p.get('claim') is not None:
+        item['claim'] = validate_claim(p['claim'],item['authors'])
+    return item
 
 
 class Seen:
@@ -86,7 +91,8 @@ class Library:
     def load(db):
         rows=[dict(json.loads(data),id=i) for i,data in db.execute('SELECT id,data FROM papers ORDER BY id DESC')]
         user=json.loads(db.execute('SELECT data FROM prefs WHERE id=1').fetchone()[0])
-        return dict(profile=profile(user),papers=rows)
+        owner=profile(user)
+        return dict(profile=owner,papers=rows,credits=credits(owner,rows))
 
     def candidates(self,rows):
         with self.db() as db:
@@ -100,12 +106,35 @@ class Library:
         return {'papers':result}
 
     def run(self,route,args):
+        if route=='match':
+            owner=profile(args.get('profile'))
+            with self.db() as db:
+                rows=[dict(json.loads(data),id=i) for i,data in db.execute('SELECT id,data FROM papers')]
+            matched=credits(owner,rows)
+            counts={}
+            for p in rows:
+                c=matched[p['id']]
+                if c['position']>0:
+                    label=p['authors'][c['position']-1]
+                    counts[label]=counts.get(label,0)+1
+            return dict(total=len(rows), matched=sum(c['mine'] for c in matched.values()),
+                        ambiguous=sum(c['reason']=='ambiguous' for c in matched.values()),
+                        names=sorted(counts.items(), key=lambda item:-item[1])[:5])
         if route=='authors':
             return authors(args.get('name'),clean(args.get('unit'),120),args.get('offset',0))
         if route=='works':
             return self.candidates(dblp_papers(args.get('pid')))
         if route=='doi':
             return self.candidates([doi_paper(args.get('doi'))])
+        if route=='cv':
+            fmt=args.get('format','pdf')
+            if fmt not in ('docx','pdf'):
+                raise Problem('请选择 Word 或 PDF。')
+            with self.db() as db:
+                db.execute('BEGIN')
+                data=self.load(db)
+            blocks=cv_blocks(data,args.get('ids'))
+            return cv_export.pdf(blocks) if fmt=='pdf' else cv_export.word(blocks)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE' if route!='library' else 'BEGIN')
             before=self.load(db)
@@ -131,6 +160,18 @@ class Library:
                     if route=='star':
                         old['star']=bool(args.get('star'))
                     else:
+                        if 'authors' in args and old['authors']!=args['authors']:
+                            old.pop('authorPids',None)
+                        if 'claim' in args:
+                            choice=args['claim']
+                            if choice is None:
+                                old.pop('claim',None)
+                            elif isinstance(choice,dict):
+                                old['claim']=dict(choice,owner=before['profile']['name'])
+                            else:
+                                raise Problem('请检查署名标记。')
+                        elif 'authors' in args and old['authors']!=args['authors']:
+                            old.pop('claim',None)
                         for key in ('note','venue','kind','title','year','authors'):
                             if key in args: old[key]=args[key]
                     db.execute('UPDATE papers SET data=? WHERE id=?',(json.dumps(record(old),ensure_ascii=False),old['id']))
@@ -148,7 +189,7 @@ class Handler(BaseHTTPRequestHandler):
     def reply(self,status,data,mime='application/json'):
         if not isinstance(data,bytes): data=json.dumps(data,ensure_ascii=False).encode()
         self.send_response(status)
-        self.send_header('Content-Type',mime+'; charset=utf-8')
+        self.send_header('Content-Type',mime+('; charset=utf-8' if mime=='application/json' or mime.startswith('text/') else ''))
         self.send_header('Content-Length',str(len(data)))
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Cache-Control','no-store')
@@ -179,7 +220,15 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=32*1024*1024: raise Problem('请求为空或超过 32 MB。',413)
             args=json.loads(self.rfile.read(length))
             if not isinstance(args,dict): raise Problem('请求无效。')
-            self.reply(200,self.server.library.run(self.path[5:],args))
+            route=self.path[5:]
+            if route=='updates':
+                return self.reply(200,self.server.updates.request(args))
+            result=self.server.library.run(route,args)
+            if route=='cv':
+                mime=('application/pdf' if args.get('format','pdf')=='pdf' else
+                      'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+                return self.reply(200,result,mime)
+            self.reply(200,result)
         except Problem as e:
             self.reply(e.status,{'error':str(e)})
         except (KeyError,ValueError,TypeError,ParseError,AttributeError):
@@ -193,6 +242,7 @@ class Handler(BaseHTTPRequestHandler):
 def make_server(directory,port=0):
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.library=Library(directory)
+    server.updates=Updates(directory)
     server.secret=secrets.token_urlsafe(32)
     server.address='127.0.0.1:'+str(server.server_port)
     return server
@@ -201,12 +251,22 @@ def make_server(directory,port=0):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--no-open',action='store_true')
+    parser.add_argument('--desktop',action='store_true',help=argparse.SUPPRESS)
     parser.add_argument('--data-dir',type=Path)
     args=parser.parse_args()
     os.umask(0o077)
     base=Path.home()/('Library/Application Support' if sys.platform=='darwin' else '.local/share')
     with make_server(args.data_dir or base/'PaperList') as server:
+        if args.data_dir is None:
+            server.updates.start()
         link='http://'+server.address+'/#'+server.secret
+        if args.desktop:
+            print(link,flush=True)
+            # Do not leave an orphan HTTP service if the desktop host exits unexpectedly.
+            server.timeout=2
+            while os.getppid()==server.updates.parent and os.getppid()!=1:
+                server.handle_request()
+            return
         print('PaperList 已启动。使用期间请保留本窗口，按 Control+C 可退出。')
         print('资料保存在',server.library.file)
         if args.no_open or not webbrowser.open(link):

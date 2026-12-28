@@ -36,9 +36,26 @@ def norm(value):
 
 
 def name_matches(query, name):
-    base=re.sub(r' \d{4}$','',name)
-    return (norm(query) in (norm(name),norm(base)) or
-            sorted(map(norm,query.split()))==sorted(map(norm,base.split())))
+    """Use the same byline test for search, the library and CV. No initial expansion."""
+    def parts(s):
+        base = re.sub(r'\s+\d{4}$','',s.strip())
+        return tuple(filter(None,(norm(t) for t in re.split(r'[\s,，]+',base))))
+    a,b=parts(query),parts(name)
+    if not a or not b:
+        return False
+    if a==b:
+        return True
+    if any(len(s)<2 for s in (*a,*b)):
+        return False
+    if len(a)==len(b)==2:
+        return a==b[::-1]
+    # DBLP or the profile can use compact pinyin or separate given-name syllables.
+    def forms(tokens):
+        result={''.join(tokens)}
+        if len(tokens)==2:
+            result.add(''.join(reversed(tokens)))
+        return result
+    return bool(forms(a)&forms(b))
 
 
 def aslist(value):
@@ -187,7 +204,7 @@ def dblp_papers(pid,fetch=remote.read):
         if not title or record.tag in ('www','person','proceedings'):
             continue
         key=record.get('key','')
-        names=record.findall('author')
+        names=[n for n in record.findall('author') if text(n)]
         if not names or (all(n.get('pid') for n in names) and not any(n.get('pid')==pid for n in names)):
             continue
         venue=next((text(record.find(field)) for field in ('journal','booktitle','publisher','school')
@@ -197,6 +214,7 @@ def dblp_papers(pid,fetch=remote.read):
         if key.startswith('journals/corr/') or venue.lower() in ('corr','arxiv') or record.get('publtype')=='informal':
             kind='preprint' if venue.lower() in ('corr','arxiv') or 'arxiv' in doi else 'other'
         rows.append(dict(key=key,title=title,authors=[re.sub(r' \d{4}$','',text(n)) for n in names],
+                         authorPids=[n.get('pid') if valid_pid(n.get('pid')) else '' for n in names],
                          year=text(record.find('year')),venue=venue,doi=doi,kind=kind,source='DBLP'))
     rows.sort(key=lambda p:p['year'],reverse=True)
     return rows
