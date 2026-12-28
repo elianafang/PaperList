@@ -315,3 +315,13 @@ dialog.resumeDialog{width:min(640px,95vw)}
 #matchReport{border:1px solid #543443;background:#302129;padding:12px 14px;color:#ddc5d1;font-size:13px;overflow-wrap:anywhere;border-radius:12px}
 #matchReport b{color:var(--rose)}
 #matchReport div{margin-top:4px}
+
+#cvPrint{display:none}
+@media print{
+  @page{size:A4;margin:20mm}
+  html:has(#cvPrint),body:has(#cvPrint){color-scheme:light;background:white!important;color:#16161b;min-height:0;margin:0;padding:0;overflow:visible}
+  body:has(#cvPrint)>:not(#cvPrint){display:none!important}
+  body>#cvPrint{display:block;font:12pt/1.4 "Times New Roman","Microsoft YaHei","SimSun",serif;overflow-wrap:anywhere}
+  #cvPrint p{margin:0;white-space:pre-wrap;break-inside:avoid}
+  #cvPrint a{color:#932f55;text-decoration:none}
+}

@@ -1,4 +1,4 @@
-"""PaperList's GitHub release channel. The library and its metadata never leave the Mac."""
+"""PaperList's GitHub release channel. The library and its metadata never leave the computer."""
 import hashlib
 import json
 import os
@@ -59,7 +59,7 @@ def fetch(url, limit):
     return body
 
 
-def release_info(raw):
+def release_info(raw, platform='macOS'):
     release = json.loads(raw)
     tag = release['tag_name']
     if (release.get('prerelease') is not False or release.get('draft') is not False
@@ -67,7 +67,7 @@ def release_info(raw):
         raise Problem('没有可用的正式版。')
     version = tag[1:]
     version_key(version)
-    name = 'PaperList-' + tag + '-macOS.zip'
+    name = f'PaperList-{tag}-{platform}.zip'
     base = RELEASES + '/download/' + tag + '/'
     assets = {item['name']:item for item in release['assets']
               if item.get('state')=='uploaded' and item.get('browser_download_url')==base+item['name']}
@@ -99,9 +99,15 @@ class Updates:
         self.clock, self.read = clock, read
         self.lock = threading.RLock()
         self.parent = os.getppid()
-        self.bundle = desktop_bundle()
+        self.windows = (sys.platform=='win32' and os.environ.get('PAPERLIST_WIN_HOST')=='1'
+                        and ROOT.parent.name=='bin' and (ROOT.parent.parent/'PaperList.exe').is_file()
+                        and Path(sys.executable).resolve()==ROOT.parent/'python/python.exe')
+        self.platform = 'Windows-x64' if self.windows else 'macOS'
+        self.bundle = ROOT.parent.parent if self.windows else desktop_bundle()
         self.can_install = bool(self.bundle and self.bundle.parent in
             (Path('/Applications'), Path.home()/'Applications') and os.access(self.bundle.parent,os.W_OK))
+        if self.windows:
+            self.can_install=os.access(self.bundle,os.W_OK)
         self.phase, self.error = 'idle',''
         self.release, self.staged = None,None
         self.next_check = 0
@@ -134,7 +140,7 @@ class Updates:
         release = self.release or {}
         available = self.newer()
         supported = self.can_install and bool(release.get('signed'))
-        return dict(version=VERSION, latest=release.get('version',''), last=self.last, phase=self.phase,
+        return dict(version=VERSION, platform=self.platform, latest=release.get('version',''), last=self.last, phase=self.phase,
                     error=self.error, available=available, automatic=self.automatic, schedule=self.schedule,
                     desktop=bool(self.bundle), canInstall=self.can_install, signed=bool(release.get('signed')),
                     notes=release.get('notes','') if available else '', prepared=bool(self.staged),
@@ -162,6 +168,12 @@ class Updates:
             raise
 
     def install(self, release):
+        if self.windows:
+            from win_update import prepare
+            update=prepare(self.bundle,Path(self.staged.name),release['version'])
+            self.clear_stage()
+            print('upgrade '+update,flush=True)
+            return
         # The native helper verifies the pinned signature, bundle, running process and version
         # again before swapping anything. It outlives this server during the relaunch.
         command = [str(self.bundle/'Contents/MacOS/PaperListUpdate'),str(self.parent),
@@ -220,7 +232,7 @@ class Updates:
             self.error=''
         try:
             if cmd=='check':
-                latest=release_info(self.read(LATEST,1024*1024))
+                latest=release_info(self.read(LATEST,1024*1024),self.platform)
                 with self.lock:
                     self.release=latest
                     self.last=int(self.clock())

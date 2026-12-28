@@ -9,3 +9,5 @@ PaperList-*.json
 .env.*
 *.zip
 previews/last-error.png
+
+/build/

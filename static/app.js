@@ -325,9 +325,11 @@ async function save(route,body,message){
   }
   render();say(message);
 }
-function backup(){
+async function backup(){
   const data={paperlist:1,profile:state.profile,papers:state.papers};
-  const uri=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  if(window.paperListWindows)return windowsSave('json','PaperList-'+new Date().toISOString().slice(0,10),blob);
+  const uri=URL.createObjectURL(blob);
   const link=document.createElement('a');link.href=uri;link.download='PaperList-'+new Date().toISOString().slice(0,10)+'.json';
   link.click();setTimeout(()=>URL.revokeObjectURL(uri),15000);
 }
@@ -421,12 +423,12 @@ document.addEventListener('click',async event=>{
       case 'star':b.disabled=true;state=await api('star',{id:p.id,star:!p.star});renderList();break;
       case 'remove':if(confirm('从本机论文库移除这篇论文和私人笔记？'))await save('delete',{id:p.id},'已从本机移除');break;
       case 'privacy':dialog('本机私密',`<div class="box"><h3>谁能看到我的论文库？</h3><p>个人主页、论文、收藏和笔记保存在当前电脑，不会发布到网上。数据库和备份未加密，请妥善保护电脑账户和导出文件。</p>
-       <h3>查询时会发送哪些信息？</h3><p>拼音候选在本机生成。查询时只向 DBLP 发送选定的署名和作者编号，单位仅在本机比对。DOI 通过 Crossref 查询，未找到时再尝试 DataCite。</p><p>退出 Mac 应用即可关闭本机服务。使用命令行启动时，请在终端按 Control + C。</p></div>`);break;
+       <h3>查询时会发送哪些信息？</h3><p>拼音候选在本机生成。查询时只向 DBLP 发送选定的署名和作者编号，单位仅在本机比对。DOI 通过 Crossref 查询，未找到时再尝试 DataCite。</p><p>退出桌面应用即可关闭本机服务。使用命令行启动时，请在终端按 Control + C。</p></div>`);break;
       case 'transfer':dialog('导出与备份',`<div class="box"><h3>学术简历</h3>
        <p>前往「成果统计」核对署名、筛选成果，或在主页点「导出学术简历」保存 PDF，点「Word」保存可编辑的 .docx 文件。</p>
        <h3>备份全部 ${state.papers.length} 篇论文</h3>
        <p>JSON 文件包含个人资料、论文、收藏和私人笔记。文件没有加密，请勿公开分享。</p><div class="buttons"><button class="secondary" data-action="restore">${ic('upload',16)}恢复备份</button><button class="primary" data-action="export">${ic('download',16)}导出 JSON</button></div></div>`);break;
-      case 'export':backup();closeModal();break;
+      case 'export':await backup();closeModal();break;
       case 'restore':closeModal();$('#backup').click();break;
     }
   }catch(e){b.disabled=false;showError(e.message)}

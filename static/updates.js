@@ -3,7 +3,7 @@
   const trigger=$('#updates');
   let status, timer, pending=false, lastUse=Date.now(), committing=false;
   const open=()=>modal.open&&modal.classList.contains('updateDialog');
-  const busy=()=>!!(cvBusy||activeRequest||apiTasks||document.querySelector('main .entry[data-editing]'));
+  const busy=()=>!!(cvBusy||savingOnWindows||activeRequest||apiTasks||document.querySelector('main .entry[data-editing]'));
   const idle=()=>!modal.open&&!busy()&&Date.now()-lastUse>60000;
   for(const type of ['pointerdown','keydown','input','scroll']){
     document.addEventListener(type,()=>lastUse=Date.now(),{capture:true,passive:true});
@@ -28,6 +28,7 @@
     const offer=s.phase==='available'&&s.canInstall&&s.signed;
     const blocked=busy();
     const explain=!s.desktop?'源码运行模式只提示新版本，不会覆盖项目文件。':
+      !s.canInstall&&s.platform==='Windows-x64'?'请将整个 PaperList 文件夹解压到可写目录。':
       !s.canInstall?'请将 PaperList 放入有写入权限的「应用程序」文件夹。':
       s.available&&!s.signed?'此版本没有配套的签名更新包，已保留当前版本。':
       offer&&blocked?'请先完成编辑或导出，再安装更新。':'仅在空闲时自动安装并重启，保留本机论文库和设置。';

@@ -139,6 +139,11 @@ async function exportCV(format='pdf'){
   const controls=$('.cvActions');
   controls?.setAttribute('aria-busy','true');
   try{
+    if(window.paperListWindows){
+      const result=await api(format==='pdf'?'cv-print':'cv',options);
+      if(await windowsSave(format,name+'-学术简历',result))say('已保存 '+(format==='pdf'?'PDF':'Word')+' 简历');
+      return;
+    }
     const file=await api('cv',options);
     if(!file.size)throw Error('未生成简历，请重试。');
     const uri=URL.createObjectURL(file);
@@ -149,5 +154,54 @@ async function exportCV(format='pdf'){
     say(`已生成 ${format==='docx'?'Word':'PDF'} 简历，含 ${options.ids?.length??mine().length} 项成果`);
   }finally{
     cvBusy=false;controls?.removeAttribute('aria-busy');updateCVButtons(visiblePapers(listBase()));
+  }
+}
+
+// Only the Windows WebView host enables this bridge. Construct the print tree
+// from the same public fields as Word. Never print the live library or notes.
+let savingOnWindows=false;
+async function windowsSave(format,name,data){
+  if(savingOnWindows)throw Error('请先完成上一次保存。');
+  savingOnWindows=true;
+  let page,listener;
+  const bridge=window.chrome.webview;
+  try{
+    let payload='';
+    if(format==='pdf'){
+      page=document.createElement('section');page.id='cvPrint';
+      for(const block of data.blocks){
+        const p=document.createElement('p');
+        const [size,bold,color,before,after]=data.styles[block.style];
+        Object.assign(p.style,{fontSize:size+'pt',fontWeight:bold?'bold':'normal',color:'#'+color,
+          paddingTop:before+'pt',paddingBottom:after+'pt',breakAfter:block.keep?'avoid':'auto'});
+        for(const run of block.runs){
+          const el=document.createElement(run.url?'a':run.bold?'b':'span');
+          el.textContent=run.text;
+          if(run.url&&/^https:\/\/(doi|dblp)\.org\//.test(run.url))el.href=run.url;
+          p.append(el);
+        }
+        page.append(p);
+      }
+      document.body.append(page);
+      await document.fonts.ready;
+    }else{
+      payload=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result.split(',')[1]);
+        reader.onerror=()=>reject(Error('文件读取失败。'));
+        reader.readAsDataURL(data);
+      });
+    }
+    return await new Promise((resolve,reject)=>{
+      listener=event=>{
+        if(event.data==='saved'||event.data==='cancel')resolve(event.data==='saved');
+        else if(event.data==='failed')reject(Error('未能保存文件，请检查目标文件夹和磁盘空间后重试。'));
+      };
+      bridge.addEventListener('message',listener);
+      bridge.postMessage([format,name.replace(/[\r\n]/g,'_'),payload].join('\n'));
+    });
+  }finally{
+    if(listener)bridge.removeEventListener('message',listener);
+    page?.remove();savingOnWindows=false;
   }
 }

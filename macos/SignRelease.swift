@@ -18,7 +18,8 @@ import CryptoKit
             print("let releaseKey = \"\(key.publicKey.rawRepresentation.base64EncodedString())\"")
         } else if args[0] == "sign" {
             let archive = URL(fileURLWithPath: args[3])
-            let signature = try key.signature(for: signedMessage(archive, version: args[2]))
+            let target = args[0] == "sign-windows" ? "Windows-x64" : "macOS"
+            let signature = try key.signature(for: signedMessage(archive, version: args[2], platform: target))
             try signature.write(to: archive.appendingPathExtension("sig"), options: .atomic)
         } else { throw UpdateError.invalid }
     }

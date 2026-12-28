@@ -126,7 +126,7 @@ class Library:
             return self.candidates(dblp_papers(args.get('pid')))
         if route=='doi':
             return self.candidates([doi_paper(args.get('doi'))])
-        if route=='cv':
+        if route in ('cv','cv-print'):
             fmt=args.get('format','pdf')
             if fmt not in ('docx','pdf'):
                 raise Problem('请选择 Word 或 PDF。')
@@ -134,6 +134,8 @@ class Library:
                 db.execute('BEGIN')
                 data=self.load(db)
             blocks=cv_blocks(data,args.get('ids'))
+            if route=='cv-print':
+                return {'blocks':blocks, 'styles':cv_export.STYLES}
             return cv_export.pdf(blocks) if fmt=='pdf' else cv_export.word(blocks)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE' if route!='library' else 'BEGIN')
@@ -256,6 +258,8 @@ def main():
     args=parser.parse_args()
     os.umask(0o077)
     base=Path.home()/('Library/Application Support' if sys.platform=='darwin' else '.local/share')
+    if sys.platform=='win32':
+        base=Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData/Local')
     with make_server(args.data_dir or base/'PaperList') as server:
         if args.data_dir is None:
             server.updates.start()
@@ -263,6 +267,17 @@ def main():
         if args.desktop:
             print(link,flush=True)
             # Do not leave an orphan HTTP service if the desktop host exits unexpectedly.
+            if sys.platform=='win32':
+                # The parent holds the write end open for the lifetime of the WebView.
+                import threading
+                def stop_on_eof():
+                    try:
+                        sys.stdin.buffer.read(1)
+                    finally:
+                        server.shutdown()
+                threading.Thread(target=stop_on_eof,daemon=True).start()
+                server.serve_forever()
+                return
             server.timeout=2
             while os.getppid()==server.updates.parent and os.getppid()!=1:
                 server.handle_request()
