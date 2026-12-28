@@ -4,14 +4,14 @@
 <h1 align="center">PaperList</h1>
 <p align="center">
   <strong>自己的学术主页，留在自己的电脑上。</strong><br>
-  按姓名从 DBLP 批量勾选论文，用 DOI 补录，离线也能随时查阅。
+  从 DBLP 或 DOI 导入论文，统计个人成果，一键导出 PDF 或 Word 学术简历。
 </p>
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/sources-zh.svg" height="20" alt="作者检索 · DBLP　DOI · Crossref / DataCite"><br>
-  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@14ad80a/docs/runtime.svg" height="20" alt="v0.1.1 · macOS ZIP · Python 3.9+">
 </p>
 <p align="center">
-  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-zh.svg" width="88" alt="立即下载"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-zh.svg" width="88" alt="立即下载"></a>
   <a href="https://elianafang.github.io/PaperList/"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-zh.svg" width="101" alt="观看宣传片"></a>
   <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-zh.svg" width="88" alt="反馈建议"></a>
 </p>
@@ -21,9 +21,19 @@
 
 ## 📦 在 Mac 上开始使用
 
-1. 确认已安装 **Python 3.9 或更高版本**。无需安装第三方依赖。
-2. 点击上方「立即下载」或前往 [Releases](https://github.com/elianafang/PaperList/releases/latest) 获取 ZIP。解压后，在访达中双击 **打开 PaperList.command**。
-3. 浏览器会自动打开主页。使用期间请保留终端窗口，结束时回到终端按 `Control + C`。下次双击启动器即可继续使用。
+1. 使用 **Apple 芯片、macOS 14 或更高版本**。桌面版调用 Apple 命令行工具提供的 `/usr/bin/python3`（3.9+）。若未安装，可在终端运行 `xcode-select --install`。
+2. 点击上方「立即下载」，解压 ZIP，将 **PaperList.app** 拖入「应用程序」后打开。此版本尚未通过 Apple 公证，请核对下载来源。
+3. 从 v0.1.0 升级时，请先在旧版终端按 `Control + C` 退出，再打开新版。原有论文库保留，无需重新导入。
+
+点击页顶版本号可检查更新。默认启动时检查，此后每 12 小时检查一次。可分别关闭自动检查和自动安装。自动安装需要应用位于可写的「应用程序」目录。
+
+## 🎓 导出学术简历
+
+1. 输入中文名或连写拼音，例如 `李明远` 或 `limingyuan`。从候选中选择论文上的署名，如 `Mingyuan Li`，核对 DBLP 作者和论文后再导入。
+2. 在「成果统计」查看期刊、会议和作者身份。遇到重名或署名变体，可补充别名，或在「核对署名」中逐篇确认。
+3. 点「导出学术简历」保存 **PDF**，点「Word」保存可编辑的 **.docx**。默认收录本人成果，在成果页筛选后只导出匹配项。私人笔记不写入简历。
+
+**JSON 用于备份和恢复整个论文库**，包含私人笔记。分享简历时请选 PDF 或 Word。
 
 ## 📚 整理论文
 
@@ -52,7 +62,7 @@
 
 - 查找作者时向 [DBLP](https://dblp.org/faq/How%2Bto%2Buse%2Bthe%2Bdblp%2Bsearch%2BAPI.html) 发送姓名，选定作者后再按 DBLP ID 获取论文。署名单位只在本机比对。
 - 查询 DOI 时向 [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) 发送 DOI，未找到时再查 [DataCite](https://support.datacite.org/docs/api-get-doi)。打开论文的外部链接会访问相应网站。
-- 已导入的论文可离线查看。GitHub 反馈公开可见，请先遮住个人信息，不要上传论文库、备份或私人笔记。
+- 版本检查访问 GitHub Releases，不发送论文或个人资料。已导入的论文可离线查看。GitHub 反馈公开可见，请先遮住个人信息，不要上传论文库、备份或私人笔记。
 
 </details>
 
@@ -79,6 +89,7 @@ Mac 上的论文库位于 `~/Library/Application Support/PaperList/papers.sqlite
 
 在项目目录执行 `python3 -B app.py`。若浏览器未自动打开，可运行 `python3 -B app.py --no-open`，再用本机浏览器打开终端显示的地址。
 
+- 在 Mac 上用 `macos/package.sh /tmp/PaperList-build` 构建，目标目录应为空。用 `/tmp/PaperList-build/PaperList.app/Contents/MacOS/PaperList --verify-exports` 在临时论文库中测试三个保存窗口。
 - 离线测试运行 `python3 -B -m unittest discover -s tests -v`，需要允许本机回环监听。
 - 界面测试运行 `node tests/ui.cjs`，需要 Playwright 和 Chrome。可用 `CHROME_PATH` 指定浏览器。测试会联网检索公开示例，在独立临时库中验证导入、筛选、去重、收藏、笔记、备份和重启，并更新 `previews` 下的截图。
 

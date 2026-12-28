@@ -4,14 +4,14 @@
 <h1 align="center">PaperList</h1>
 <p align="center">
   <strong>Your publications, on your own computer.</strong><br>
-  Select your papers from DBLP, add missing work by DOI, and browse your collection offline.
+  Import from DBLP or DOI, review your publication record and export a PDF or Word CV.
 </p>
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/sources-en.svg" height="20" alt="Author search · DBLP　DOI · Crossref / DataCite"><br>
-  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/runtime.svg" height="20" alt="v0.1.0 · macOS ZIP · Python 3.9+">
+  <img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@14ad80a/docs/runtime.svg" height="20" alt="v0.1.1 · macOS ZIP · Python 3.9+">
 </p>
 <p align="center">
-  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.0/PaperList-v0.1.0-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-en.svg" width="99" alt="Download for macOS"></a>
+  <a href="https://github.com/elianafang/PaperList/releases/download/v0.1.1/PaperList-v0.1.1-macOS.zip"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/download-en.svg" width="99" alt="Download for macOS"></a>
   <a href="https://elianafang.github.io/PaperList/?lang=en"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/promo-en.svg" width="75" alt="Watch the promo video in Chinese"></a>
   <a href="https://github.com/elianafang/PaperList/issues/new"><img src="https://cdn.jsdelivr.net/gh/elianafang/PaperList@7565944/docs/actions/feedback-en.svg" width="99" alt="Feedback"></a>
 </p>
@@ -21,11 +21,19 @@
 
 ## 📦 Get started on macOS
 
-1. Make sure you have **Python 3.9 or later**. The app runs on the Python standard library.
-2. Select **Download** above or get the ZIP from [Releases](https://github.com/elianafang/PaperList/releases/latest). Extract it and double-click **打开 PaperList.command** in Finder.
-3. PaperList opens in your browser. Keep Terminal open while you work. Press `Control + C` in Terminal to stop the app. Use the launcher again to reopen your library.
+1. The desktop ZIP requires **Apple silicon, macOS 14 or later** and Apple’s `/usr/bin/python3` (3.9+). Install the Command Line Tools with `xcode-select --install` if needed.
+2. Click **Download**, unzip the archive and drag **PaperList.app** to Applications. This build has not been notarized by Apple. Verify the download source before opening it.
+3. Upgrading from v0.1.0? Stop the old launcher with `Control + C` in Terminal, then open the new app. It uses your existing library.
 
-The app interface and promo video are in Chinese.
+Click the version in the header to check for updates. By default, PaperList checks at startup and every 12 hours. You can disable automatic checks or installation. Automatic installation requires a writable Applications folder. The interface and promo video are in Chinese.
+
+## 🎓 Export your academic CV
+
+1. Enter a Chinese name or unspaced pinyin such as `李明远` or `limingyuan`. Pick the byline used in your papers, such as `Mingyuan Li`, then confirm the DBLP author and papers.
+2. Open “成果统计” for counts by publication type and author role. Add aliases or review individual bylines under “核对署名” to resolve ambiguous matches.
+3. Choose “导出学术简历” for a **PDF** or **Word** for an editable **.docx**. The CV includes your own publications. Filters in the statistics view narrow the selection. Private notes stay out of the CV.
+
+**JSON backups contain your entire library, including private notes.** Use PDF or Word when sharing a CV.
 
 ## 📚 Build your library
 
@@ -54,7 +62,7 @@ The app listens only on `127.0.0.1` on your computer. There are no accounts or c
 
 - Author search sends the name to [DBLP](https://dblp.org/faq/How%2Bto%2Buse%2Bthe%2Bdblp%2Bsearch%2BAPI.html). When you select an author, PaperList retrieves publications by DBLP ID. Affiliation matching happens locally.
 - DOI lookup sends the DOI to [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) and tries [DataCite](https://support.datacite.org/docs/api-get-doi) if no record is found. Opening an external paper link takes you to that site.
-- You can browse saved papers offline. GitHub issues are public. Remove personal details and keep library files, backups and private notes out of reports.
+- Update checks contact GitHub Releases without sending your profile or publications. You can browse saved papers offline. GitHub issues are public. Remove personal details and keep library files, backups and private notes out of reports.
 
 </details>
 
@@ -81,6 +89,7 @@ The database and JSON exports have no additional encryption. Users or programs w
 
 Run `python3 -B app.py` in the project directory. If the browser fails to open, run `python3 -B app.py --no-open` and open the address printed in Terminal on the same computer.
 
+- On a Mac, build with `macos/package.sh /tmp/PaperList-build` using an empty destination. Run `/tmp/PaperList-build/PaperList.app/Contents/MacOS/PaperList --verify-exports` to test all three save panels against a temporary library.
 - Run `python3 -B -m unittest discover -s tests -v` for offline tests. Allow local loopback connections.
 - Run `node tests/ui.cjs` with Playwright and Chrome installed. Set `CHROME_PATH` to choose a browser. The tests query public sample records online, use a temporary library to verify imports, filters, duplicate handling, favorites, notes, backups and restarts, and refresh the screenshots in `previews`.
 
