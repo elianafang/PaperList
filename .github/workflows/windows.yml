@@ -1,0 +1,21 @@
+name: PaperList for Windows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build x64 desktop app and test the packaged exports
+        shell: pwsh
+        run: ./windows/test.ps1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: PaperList-Windows-x64
+          path: build/PaperList-v*-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 3
