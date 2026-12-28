@@ -16,7 +16,7 @@ import CryptoKit
         let key = try Curve25519.Signing.PrivateKey(rawRepresentation: Data(contentsOf: keyFile))
         if args.count == 2 {
             print("let releaseKey = \"\(key.publicKey.rawRepresentation.base64EncodedString())\"")
-        } else if args[0] == "sign" {
+        } else if args[0] == "sign" || args[0] == "sign-windows" {
             let archive = URL(fileURLWithPath: args[3])
             let target = args[0] == "sign-windows" ? "Windows-x64" : "macOS"
             let signature = try key.signature(for: signedMessage(archive, version: args[2], platform: target))
